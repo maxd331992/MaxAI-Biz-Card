@@ -164,10 +164,11 @@
       .qr-tile{ background:#fff; border-radius:12px; padding:8px; line-height:0;
         box-shadow:0 12px 24px -10px rgba(15,35,25,.35); }
       .qr-tile img{ width:104px; height:104px; display:block; }
+      .qr-stack{ display:flex; flex-direction:column; align-items:center; gap:10px; }
       .qr-cap{ font-family:var(--mono); font-size:9px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
         line-height:1.6; text-align:center; color:var(--ink2); }
       body.night .qr-cap{ color:var(--ink2-night); }
-      .save-btn{ display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:11px 20px;
+      .save-btn{ display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:11px 20px; white-space:nowrap;
         background:var(--lime); color:var(--ink); border:none; border-radius:999px; cursor:pointer;
         font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
         box-shadow:0 12px 24px -10px rgba(120,160,20,.55); transition:transform .2s, box-shadow .2s; }
