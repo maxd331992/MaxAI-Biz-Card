@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>MaxDee · Founder, MaxAI One</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +15,13 @@
     </style>
     <style>
       :root{
-        --ink:#10291a; --ink2:#2c4434;
+        --glass-blur:3px;
+        --glass-alpha:.46;
+        --bg-bright:1.1;
+        --ink:#03170b; --ink2:#17452a;
+        --accent:#2c7a00; --accent2:#1f5c00;
+        --ink-night:#ffffff; --ink2-night:#d9e9f5;
+        --accent-night:#c6f35c; --accent2-night:#a9dd3a;
         --mist:#e7ebe8;
         --lime:#c6f35c; --lime2:#a9dd3a;
         --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
@@ -32,7 +38,7 @@
       body.night .scene{ background:#0d1828; }
       .scene-move{ position:absolute; inset:-3%; will-change:transform; }
       .plate{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 46%;
-        filter:brightness(1.1) saturate(1.06) contrast(1.01);
+        filter:brightness(var(--bg-bright)) saturate(1.06) contrast(1.01);
         animation:pushIn 26s ease-in-out infinite alternate; will-change:transform; }
       .plate-night{ opacity:0; transition:opacity .8s ease; }
       body.night .plate-night{ opacity:1; }
@@ -84,18 +90,23 @@
       .rk3 .bob{ animation-duration:8.5s; animation-delay:-3s; }
       body.night .rock img{ filter:brightness(.68) saturate(.85); }
 
-      /* ---------- Day / night switch (the site's own button) ---------- */
+      /* ---------- Auto day / night switch ---------- */
       .mode-btn{ position:fixed; top:16px; right:16px; z-index:20; display:inline-flex; align-items:center; gap:7px;
         min-height:32px; padding:5px 12px; border-radius:999px;
         background:rgba(255,255,255,.45); border:1px solid rgba(16,41,26,.28); color:var(--ink);
         backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); cursor:pointer;
-        font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+        font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
         transition:background .4s, color .4s, border-color .4s; }
       .mode-btn svg{ width:13px; height:13px; flex:none; }
-      .mode-btn .ic-sun, .mode-btn .mb-day{ display:none; }
+      .mode-btn .ic-sun{ display:none; }
       body.night .mode-btn{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.38); color:#eef4fb; }
-      body.night .mode-btn .ic-moon, body.night .mode-btn .mb-night{ display:none; }
-      body.night .mode-btn .ic-sun, body.night .mode-btn .mb-day{ display:inline-flex; }
+      body.night .mode-btn .ic-moon{ display:none; }
+      body.night .mode-btn .ic-sun{ display:block; }
+      .mode-btn .mode-label{ white-space:nowrap; }
+      .mode-btn .auto-dot{ width:6px; height:6px; border-radius:50%; flex:none;
+        background:#7bc01a; box-shadow:0 0 0 3px rgba(169,221,58,.25); }
+      body.night .mode-btn .auto-dot{ background:var(--lime); }
+      .mode-btn.is-manual .auto-dot{ background:transparent; box-shadow:inset 0 0 0 1.5px currentColor; opacity:.55; }
 
       /* ---------- The card ---------- */
       .wrap{ position:relative; z-index:10; min-height:100vh; min-height:100dvh;
@@ -103,8 +114,8 @@
       .bizcard{ position:relative; width:min(880px, 94vw, calc((100dvh - 130px) * 1.62));
         aspect-ratio:1.62; display:flex; flex-direction:column;
         padding:34px 40px 26px; border-radius:18px;
-        background:linear-gradient(155deg, rgba(255,255,255,.46), rgba(250,252,250,.30) 55%, rgba(242,247,243,.38));
-        backdrop-filter:blur(3px) saturate(1.14) brightness(1.07); -webkit-backdrop-filter:blur(3px) saturate(1.14) brightness(1.07);
+        background:linear-gradient(155deg, rgba(255,255,255,var(--glass-alpha)), rgba(250,252,250,calc(var(--glass-alpha)*.65)) 55%, rgba(242,247,243,calc(var(--glass-alpha)*.83)));
+        backdrop-filter:blur(var(--glass-blur)) saturate(1.14) brightness(1.07); -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.14) brightness(1.07);
         border:1px solid rgba(255,255,255,.85);
         box-shadow:0 34px 70px -22px rgba(10,26,16,.30), 0 6px 18px rgba(10,26,16,.09),
           inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.3);
@@ -113,54 +124,59 @@
         transition:background .6s, border-color .6s, box-shadow .6s; }
       body.night .bizcard{ text-shadow:0 1px 2px rgba(0,0,0,.45), 0 0 14px rgba(0,0,0,.3); }
       body.night .bizcard{
-        background:linear-gradient(155deg, rgba(20,36,56,.46), rgba(14,26,42,.36) 55%, rgba(12,22,36,.44));
-        border-color:rgba(255,255,255,.34); color:#eef4fb;
+        background:linear-gradient(155deg, rgba(20,36,56,var(--glass-alpha)), rgba(14,26,42,calc(var(--glass-alpha)*.78)) 55%, rgba(12,22,36,calc(var(--glass-alpha)*.96)));
+        border-color:rgba(255,255,255,.34); color:var(--ink-night);
         box-shadow:0 34px 70px -22px rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.3),
           inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.1); }
-      body.night .plate{ filter:brightness(1.22) saturate(1.05); }
+      body.night .plate{ filter:brightness(calc(var(--bg-bright) * 1.11)) saturate(1.05); }
 
       .card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
       .wordmark{ font-weight:600; font-size:23px; letter-spacing:-.02em; line-height:1; white-space:nowrap; }
-      .wordmark .thin{ font-weight:400; color:#5c6f62; margin-left:3px; }
-      body.night .wordmark .thin{ color:#9db4c8; }
-      .card-loc{ font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase;
-        opacity:.62; text-align:right; line-height:1.7; padding-top:3px; white-space:nowrap; }
+      .wordmark .thin{ font-weight:600; color:var(--accent); margin-left:3px; }
+      body.night .wordmark .thin{ color:var(--accent-night); }
+      .card-loc{ font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.16em; text-transform:uppercase;
+        color:var(--ink2); text-align:right; line-height:1.7; padding-top:3px; white-space:nowrap; }
+      body.night .card-loc{ color:var(--ink2-night); }
 
       .card-main{ flex:1; display:grid; grid-template-columns:1fr auto; gap:28px; align-items:end; margin-top:10px; }
       .who{ min-width:0; }
-      .biz-name{ font-size:clamp(38px, 6.2vw, 54px); font-weight:500; letter-spacing:-.03em; line-height:1.02; }
-      .biz-title{ font-size:15px; color:var(--ink2); margin-top:5px; }
-      body.night .biz-title{ color:#a9bfd2; }
+      .biz-name{ font-size:clamp(38px, 6.2vw, 54px); font-weight:600; letter-spacing:-.03em; line-height:1.02; }
+      body.night .biz-name{ color:var(--ink-night); }
+      .biz-title{ font-size:15px; font-weight:600; color:var(--accent2); margin-top:5px; }
+      body.night .biz-title{ color:var(--accent-night); }
 
       .rows{ margin-top:20px; border-top:1px solid rgba(16,41,26,.14); }
       body.night .rows{ border-top-color:rgba(255,255,255,.16); }
       .row{ display:grid; grid-template-columns:26px 1fr 16px; gap:8px; align-items:center;
         padding:10px 2px; border-bottom:1px solid rgba(16,41,26,.14);
-        font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase;
+        font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.1em; text-transform:uppercase;
         transition:color .25s, padding-left .25s; }
-      body.night .row{ border-bottom-color:rgba(255,255,255,.16); }
-      .row .idx{ opacity:.55; font-size:10.5px; }
-      .row .arr{ transition:transform .25s; }
-      .row:hover{ color:#4f8a12; padding-left:8px; }
-      body.night .row:hover{ color:var(--lime2); }
+      body.night .row{ border-bottom-color:rgba(255,255,255,.16); color:var(--ink-night); }
+      .row .idx{ color:var(--accent); font-weight:600; font-size:10.5px; }
+      body.night .row .idx{ color:var(--accent-night); }
+      .row .arr{ color:var(--accent); transition:transform .25s; }
+      body.night .row .arr{ color:var(--accent-night); }
+      .row:hover{ color:var(--accent2); padding-left:8px; }
+      body.night .row:hover{ color:var(--accent2-night); }
       .row:hover .arr{ transform:translateX(4px); }
 
       .qr-side{ display:flex; flex-direction:column; align-items:center; gap:10px; }
       .qr-tile{ background:#fff; border-radius:12px; padding:8px; line-height:0;
         box-shadow:0 12px 24px -10px rgba(15,35,25,.35); }
       .qr-tile img{ width:104px; height:104px; display:block; }
-      .qr-cap{ font-family:var(--mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase;
-        line-height:1.6; text-align:center; opacity:.65; }
+      .qr-cap{ font-family:var(--mono); font-size:9px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
+        line-height:1.6; text-align:center; color:var(--ink2); }
+      body.night .qr-cap{ color:var(--ink2-night); }
       .save-btn{ display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:11px 20px;
         background:var(--lime); color:var(--ink); border:none; border-radius:999px; cursor:pointer;
         font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
         box-shadow:0 12px 24px -10px rgba(120,160,20,.55); transition:transform .2s, box-shadow .2s; }
       .save-btn:hover{ transform:translateY(-1px); box-shadow:0 16px 28px -10px rgba(120,160,20,.6); }
       .save-btn svg{ width:14px; height:14px; }
-      .save-note{ font-size:11.5px; line-height:1.45; color:var(--ink2); text-align:center;
+      .save-note{ font-size:11.5px; font-weight:500; line-height:1.45; color:var(--ink2); text-align:center;
         max-width:210px; min-height:0; }
       .save-note:not(:empty){ min-height:16px; }
-      body.night .save-note{ color:#a9bfd2; }
+      body.night .save-note{ color:var(--ink2-night); }
 
       .card-foot{ margin-top:20px; padding-top:13px; position:relative;
         display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
@@ -170,8 +186,10 @@
       body.night .card-foot::before{
         background:linear-gradient(90deg, transparent, rgba(169,221,58,.35) 18%, rgba(220,250,190,.85) 50%, rgba(169,221,58,.35) 82%, transparent);
         box-shadow:0 0 8px rgba(198,243,92,.45); }
-      .card-foot .svc{ opacity:.78; }
-      .card-foot .base{ opacity:.55; white-space:nowrap; }
+      .card-foot .svc{ color:var(--ink2); font-weight:500; }
+      body.night .card-foot .svc{ color:var(--ink2-night); }
+      .card-foot .base{ color:var(--accent); font-weight:600; white-space:nowrap; }
+      body.night .card-foot .base{ color:var(--accent-night); }
 
       /* ---------- Phone: the card turns upright ---------- */
       @media (max-width:680px){
@@ -212,6 +230,10 @@
     </style>
   </head>
   <body>
+    <script>
+      /* Auto night on first paint — same rule as the website: night 19:00–07:00 local time */
+      (function(){ try{ var h = new Date().getHours(); if(h >= 19 || h < 7){ document.body.classList.add("night"); document.documentElement.classList.add("night"); } }catch(e){} })();
+    </script>
 
     <!-- Animated floating-island backdrop, in the live site's style -->
     <div class="scene" aria-hidden="true">
@@ -232,10 +254,11 @@
       <div class="night-wash"></div>
     </div>
 
-    <button class="mode-btn" id="modeBtn" type="button" aria-pressed="false" aria-label="Switch to night mode">
+    <button class="mode-btn" id="modeBtn" type="button" aria-pressed="false" aria-label="Theme: Auto. Tap to override." title="Auto: night 7pm–7am, day otherwise. Tap to override.">
       <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 0 0 10.8 10.8Z" fill="currentColor" /></svg>
       <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" /><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19" /></g></svg>
-      <span class="mb-night">Night</span><span class="mb-day">Day</span>
+      <span class="mode-label" id="modeLabel">Auto · Day</span>
+      <span class="auto-dot" id="autoDot" aria-hidden="true"></span>
     </button>
 
     <main class="wrap">
@@ -248,7 +271,7 @@
         <div class="card-main">
           <div class="who">
             <h1 class="biz-name">MaxDee</h1>
-            <p class="biz-title">Founder · MaxAI One</p>
+            <p class="biz-title">Founder</p>
             <div class="rows">
               <a class="row" href="https://wa.me/6589786104" target="_blank" rel="noopener"><span class="idx">01</span><span>WhatsApp — +65 8978 6104</span><span class="arr">→</span></a>
               <a class="row" href="mailto:Max@maxaione.com"><span class="idx">02</span><span>Email — Max@maxaione.com</span><span class="arr">→</span></a>
@@ -283,15 +306,56 @@
       "use strict";
       var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      /* ---------- Day / night toggle (same behaviour as the site: manual, back to day on reload) ---------- */
-      var night = false;
+      /* ---------- Auto day / night — whole card (background + glass card together) ----------
+         Same rule as the website: Auto = night 19:00–07:00 local time, day otherwise.
+         Default is Auto on every load. Tapping the button overrides for this visit only:
+         Auto -> opposite (manual) -> other (manual) -> back to Auto. It re-checks
+         every minute and when the tab becomes visible again, so an open card
+         switches on its own at 7pm / 7am. Nothing is stored. */
+      var mode = "auto"; /* "auto" | "day" | "night" */
       var modeBtn = document.getElementById("modeBtn");
+      var modeLabel = document.getElementById("modeLabel");
+      function isAutoNight(){
+        var h = new Date().getHours();
+        return h >= 19 || h < 7;
+      }
+      function effectiveNight(){
+        if(mode === "night") return true;
+        if(mode === "day") return false;
+        return isAutoNight();
+      }
+      function applyMode(){
+        var nightEff = effectiveNight();
+        document.body.classList.toggle("night", nightEff);
+        document.documentElement.classList.toggle("night", nightEff);
+        document.documentElement.style.colorScheme = nightEff ? "dark" : "light";
+        modeBtn.classList.toggle("is-manual", mode !== "auto");
+        var label = mode === "auto" ? (nightEff ? "Auto · Night" : "Auto · Day") : (nightEff ? "Night" : "Day");
+        if(modeLabel) modeLabel.textContent = label;
+        modeBtn.setAttribute("aria-pressed", nightEff ? "true" : "false");
+        var next;
+        if(mode === "auto") next = nightEff ? "Switch to day mode" : "Switch to night mode";
+        else if(mode === "night") next = "Switch to day mode";
+        else next = "Switch back to auto mode (night 7pm–7am)";
+        modeBtn.setAttribute("aria-label", "Theme: " + label + ". " + next + ".");
+        modeBtn.setAttribute("title", mode === "auto"
+          ? "Auto: night 7pm–7am, day otherwise. Tap to override."
+          : "Manual " + label + ". Tap to change" + (mode === "day" ? " — next tap returns to Auto." : "."));
+      }
       modeBtn.addEventListener("click", function(){
-        night = !night;
-        document.body.classList.toggle("night", night);
-        document.documentElement.classList.toggle("night", night);
-        modeBtn.setAttribute("aria-pressed", night ? "true" : "false");
-        modeBtn.setAttribute("aria-label", night ? "Switch to day mode" : "Switch to night mode");
+        if(mode === "auto"){
+          mode = effectiveNight() ? "day" : "night";
+        } else if(mode === "night"){
+          mode = "day";
+        } else {
+          mode = "auto";
+        }
+        applyMode();
+      });
+      applyMode();
+      setInterval(function(){ if(mode === "auto") applyMode(); }, 60000);
+      document.addEventListener("visibilitychange", function(){
+        if(!document.hidden && mode === "auto") applyMode();
       });
 
       /* ---------- Save contact (vCard download) ---------- */
