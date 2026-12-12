@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>MaxDee · Founder, MaxAI One</title>
+    <title>Max Dee · Founder, MaxAI One</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -175,8 +175,8 @@
       .save-btn:hover{ transform:translateY(-1px); box-shadow:0 16px 28px -10px rgba(120,160,20,.6); }
       .save-btn svg{ width:14px; height:14px; }
       .save-note{ font-size:11.5px; font-weight:500; line-height:1.45; color:var(--ink2); text-align:center;
-        max-width:210px; min-height:0; }
-      .save-note:not(:empty){ min-height:16px; }
+        max-width:210px; }
+      .save-note:empty{ display:none; }
       body.night .save-note{ color:var(--ink2-night); }
 
       .card-foot{ margin-top:20px; padding-top:13px; position:relative;
@@ -192,28 +192,67 @@
       .card-foot .base{ color:var(--accent); font-weight:600; white-space:nowrap; }
       body.night .card-foot .base{ color:var(--accent-night); }
 
-      /* ---------- Phone: the card turns upright ---------- */
+      /* ---------- Phone: one tidy upright column ----------
+         Everything shares the same left/right edges: header row, name,
+         contact rows, QR + button grid, then a centred footer. */
       @media (max-width:680px){
-        .wrap{ padding:64px 14px 30px; align-items:flex-start; }
-        .bizcard{ width:100%; aspect-ratio:auto; padding:24px 22px 20px; border-radius:16px; }
-        .wordmark{ font-size:20px; }
-        .card-loc{ font-size:9px; }
-        .card-main{ grid-template-columns:1fr; gap:20px; align-items:start; margin-top:16px; }
-        .biz-name{ font-size:40px; }
-        .rows{ margin-top:16px; }
-        .row{ padding:12px 2px; font-size:11.5px; }
-        .qr-side{ flex-direction:row; align-items:center; justify-content:flex-start; gap:16px; flex-wrap:wrap; }
-        .qr-tile img{ width:84px; height:84px; }
-        .qr-cap{ text-align:left; }
-        .qr-stack{ display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
-        .save-note{ text-align:left; }
-        .rk1{ width:15vw; top:12%; }
-        .rk3{ width:26vw; bottom:3%; }
+        .mode-btn{ top:12px; right:12px; }
+        .wrap{ padding:60px 16px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          align-items:center; }
+        .bizcard{ width:min(420px, 100%); aspect-ratio:auto; padding:26px 24px 22px; border-radius:20px; }
+
+        .card-top{ align-items:start; padding-bottom:18px;
+          border-bottom:1px solid rgba(16,41,26,.14); }
+        body.night .card-top{ border-bottom-color:rgba(255,255,255,.16); }
+        .wordmark{ font-size:20px; padding-top:2px; }
+        .card-loc{ font-size:9px; line-height:1.6; padding-top:0; }
+
+        .card-main{ grid-template-columns:minmax(0,1fr); gap:22px; align-items:start; margin-top:22px; }
+        .biz-name{ font-size:42px; }
+        .biz-title{ font-size:14px; margin-top:6px; letter-spacing:.02em; }
+
+        .rows{ margin-top:18px; }
+        .row{ grid-template-columns:28px 1fr 16px; gap:8px; min-height:46px;
+          padding:12px 0; font-size:11px; letter-spacing:.07em; }
+        .row > span:nth-child(2){ min-width:0; white-space:nowrap; }
+        .row:hover{ padding-left:0; }
+        .row:hover .arr{ transform:none; }
+
+        /* QR left, caption + button right — two equal halves. The QR tile
+           fills its half as a square; the right half is exactly the same
+           width and height, with the caption centred over a button that is
+           the same width as the QR tile, the pair centred against the
+           tile's height. Left and right footprints match, so the block
+           reads symmetric instead of a small square beside a wide pill. */
+        .qr-side{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+          grid-template-areas:"qr stack" "note note";
+          align-items:stretch; column-gap:16px; row-gap:0; min-width:0; }
+        .qr-tile{ grid-area:qr; width:100%; min-width:0; aspect-ratio:1; padding:8px; border-radius:14px; }
+        .qr-tile img{ width:100%; height:100%; max-width:100%; }
+        .qr-stack{ grid-area:stack; align-items:stretch; justify-content:center;
+          gap:14px; min-width:0; }
+        .qr-cap{ text-align:center; font-size:10px; line-height:1.7; }
+        .save-btn{ width:100%; min-height:46px; justify-content:center; gap:6px; padding:12px 8px;
+          font-size:10px; letter-spacing:.08em; }
+        .save-btn svg{ width:13px; height:13px; flex:none; }
+        .save-note{ grid-area:note; text-align:center; max-width:none; margin-top:12px; }
+
+        .card-foot{ margin-top:22px; padding-top:16px; flex-direction:column; flex-wrap:nowrap;
+          align-items:center; gap:6px; text-align:center; font-size:9.5px; letter-spacing:.12em; }
+        .card-foot .svc{ line-height:1.7; text-wrap:balance; }
+        .card-foot .svc-item{ white-space:nowrap; }
+
+        .rk1{ width:13vw; top:10%; }
+        .rk3{ width:22vw; bottom:3%; }
         .plate{ object-position:50% 40%; }
       }
       @media (max-width:380px){
-        .row{ font-size:10.5px; letter-spacing:.06em; }
-        .biz-name{ font-size:36px; }
+        .bizcard{ padding:24px 20px 20px; }
+        .biz-name{ font-size:38px; }
+        .row{ font-size:10.5px; letter-spacing:.04em; }
+        .qr-side{ column-gap:14px; }
+        .qr-cap{ font-size:9.5px; }
+        .save-btn{ font-size:9.5px; letter-spacing:.05em; }
       }
       /* Short landscape screens: keep the card compact and side-by-side */
       @media (orientation:landscape) and (max-height:600px){
@@ -263,7 +302,7 @@
     </button>
 
     <main class="wrap">
-      <article class="bizcard" id="bizcard" aria-label="Business card for MaxDee, Founder of MaxAI One">
+      <article class="bizcard" id="bizcard" aria-label="Business card for Max Dee, Founder of MaxAI One">
         <div class="card-top">
           <p class="wordmark">MaxAI<span class="thin">One</span></p>
           <p class="card-loc">Singapore<br />Kuala Lumpur</p>
@@ -271,7 +310,7 @@
 
         <div class="card-main">
           <div class="who">
-            <h1 class="biz-name">MaxDee</h1>
+            <h1 class="biz-name">Max Dee</h1>
             <p class="biz-title">Founder</p>
             <div class="rows">
               <a class="row" href="https://wa.me/6589786104" target="_blank" rel="noopener"><span class="idx">01</span><span>WhatsApp — +65 8978 6104</span><span class="arr">→</span></a>
@@ -282,7 +321,7 @@
 
           <div class="qr-side">
             <div class="qr-tile">
-              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAqwAAAKsAQMAAAATDH1zAAAABlBMVEUSKRz///892ZkfAAAEoklEQVR42u2dS47jMAxEibmA739L30CDdByJVVQ2g+mFiGc0Asdtv4WAlPlXjN847gALFixYsGDB9sDGPK7Xtdfn/fr2+nxf+Tl/3/9cj8+D15j3LMj9J37lAAsW7G9j4xGBMdbJvdTgfXH+9p/z99ePOGwgaAJYsIdrwnrj38tamF+X5fCxLp5n78+fQ1hbsGC7aMIQx+HRgTsZA1MEIt12oQlgwXbWhPnqf9yB3VPzhmVXoAlgwbaLJ0w34TEJyg8/hxmnhUA8ASzYVpowj+kF/MNfgqAJYMEerQn7pGfKfuaE48xKzFDDJk+KJoAFe7rvcKdo4Xzd5yhBMiTm9exuiDKgCWDBHm0npNxiLkDKOQjLReYs5DxPT7G2YMGebSfsIwy5YiHpwLIc1IpIKsHaggV7eDzBypXVbLAS6GU2pBuWgUGMESzY0+0EdROkwlmrklw9zAGZt6EJYME2iCfIiz6sGmHlIIr9sOqaLuwEsGCb+A7S6RBfTIX8VA1LXkku0ASwYE/XBIkQpjrnnG0cpW96NkmFtFKiCWDBnh1PSPXMoXkHCzCKAuhQhVnbgCaABdvDd/COJ/0qTU+RWiNTH8QavIAmgAV7tCaU5ujnx27FjaXKUYqf54EmgAXbQxOGlyfZcJUVUriGFC/pDWgCWLCd7ATLI8wgQzYhsm1QW63RBLBg22hCblvwKoVSs2ShBp3oyNqCBdvBd5BEQ4oeSANUijZM36FkM1lbsGBP1gSbsGSFi5efTA8ivoQo0QSwYE/XhOUylL5If6AOdS+RBzQBLNijNSHCswybSmYbx5q7p7VuAU0AC7aD7xBahxA+xnljD+wsCnKRYMF20IR7ZyeUAYy1ptE6Heh3AAu2ie9QBy/nCMM1fPLS2GQn5XE0ASzYBr5DGaBksYU6hjHXMMhEBTQBLNij7YQIG9hutco2Z8kmqJhoYCeABdvBTtBxrKH5CCtszv/9UvfI2oIFe3Y8oU5hlc+8x7SOf889ULGqHVhbsGDP1gSrY9zPSTD7QW0G6Z1EE8CCPdp3yJ0LqW/ajIHtKFepVlpA1hYs2LM1QasQ0wZPY9Pj4AMTtHuaeAJYsMf7DjkykJumywhWiUNa7FEqFlhbsGAP9x1y1iAHG2u10tgYCcXvYG3Bgj1ZE4aHCHyCyowk3N4X6VvQ4juABdvGThjDd4vWLaJkHyjd5WHaEuQdwILtoQlSezBylXLZLnaMbeNkHtCEJoAFe7QmSO1Bnra08x1sx/kcjWQeI1iwTTRB93+0wWtR94WpLQ/BXvNgwfaMJ0g1Y/gekdNliDJFIScm0ASwYM/WhOFj26VkUUcr+A7UIY0S+A5gwTbRBEsrXMM2eJJ5jBZyDN01Ek0AC/b8eEJ+y0cazL6GKpTZrVawhO8AFmwfTdglGUMbHn1uc5EFDUKytmDBnq0JFivYKEMOKYRGG9jfASzYvpogNoBZBaWKScoVkpeBJoAF28dO2E5bskKmkaa4x9IHfAewYPvFE6TB4Q6diuAlCqE7SzK3GSzYJpqgsQLXh5AtotZQpvy45iPQBLBgj9aE/3/cYMGCBQsWLNgG2L+1SegaWC2hSAAAAABJRU5ErkJggg==" alt="QR code — scan to save MaxDee's contact card" width="684" height="684" />
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAqwAAAKsAQMAAAATDH1zAAAABlBMVEX///8SKRwaJ2fEAAAEbUlEQVR42u3dUW7kIBCEYW7A/W/JDdhs1jZVBc6u9q1HP4qiyYz9TZ4QNN3t1hgMBoPBYDDex3zGaNfP/br1ef2pn36///vOr9/fFwQCCwtbmz29uC4e172P8HXfmk36Jb0hsLCwRdk1kzzXPJNJTCM6t/y5vs9AYGFhP4Z97tKLD3/q1mNftMDCwn4M29bvtfvoa7JZvlB/n2pgYWFLseHbXkOCD7n70I9+3uDAwsIWYvfQ5X/8/EtEFBYWtgL70xbj3oDommQdZGzbk59OPGFhYYuwazNyrzfitEJPOe1b5n3GMZpuVWBhYUuz1+1+pnlFJCSxwU45+7Rohow8AIWFha3JWvjxDlZoaMLCm9PimetIVAcsLGxNNqaIuOV55/kfIoa5Zh6dl2BhYcuyxw2IhSYkCSrPPV9yHmBhYQuz+x5EFxVPhqRMTZEWZZGNAQsLW5tdeQ7DdyWS/qTvr3xpTZ4UARYWtjYrOw79irXF6D6ldFuNRGwztjawsLDl2OdKW1fcpVUx86w4Z7zvSxRYWNi6rGU7aIiyHwoq9Tx0bWSazDywsLDF2SUMm3nWckKWH+emLrGAgYWFrcyugIM3YWjRe0Gimk1bN2wLGFhY2Oqs3eLTiy0t/GjDmrfAwsJ+DDtzl6GTiZZIWF/H0SI/KoqtYGFhi7K6K7Hjy0iF0tu1emKc+zPAwsJWZ8+1FXNLaZBe0E/00j6ChYWtzB7mjUiM9BKqyJrOdEpYWNjirB5D6HFnnm5E0pRmTg5PnIaFha3Mrgwo3Vx0O7Ow58h4zHNv7wYLC1uatelif+EhiCzWbm2Pb8DCwn4C61sPbdO0b0kikfK1fRMsLGxNNo4y16QRAUxJi1olFZrw0GFhYcuzGrHMuuxhJx17IXbWWsLCwn4A61OKnlY0afimTeOzL/QW2ISFha3LtuNzo+KJ1ZIGmaVV3jj6UMgJCwtbi5Vlxtpx+EpDvy5yKTVd6nAwCgsLW421OqnIfmyHR1LaGYeUThwqtmBhYWuykdxoiwr/xujruFYv3Q87YGFhy7JG7UcSOsn0LWkqSqtgYWHrs8fWK9kjWoou32qxj4lSsLCw9djRItshUp4sx0mSH44dIGFhYauzuuSIVk45jfTZjo3i55zRFRYWFrYsmy+2WKUmUduxpscrjssPWFjYcuyqrPQKyghTrEimF1LZn7CwsPVZWzlE8oPWTHVv/+g93A6rDlhY2JrsXgqxJ1HnjBRPn+lzb9oACwtbld1usXzp6OomXZv22u22t36FhYWtyPo+wmIOkSDdp1ZW6sHHsVMcLCxsOTbjk2N74mTPj2xuOaVGwMLCFma34wzNgWynPm+WRdlPD5eBhYWtzB5qrrunRclctHdtsp5vsLCwn8T2GY+Q0NJLjVjuqQ65JYGFha3P5uqiy7OlZpZOzGkPtH2r4oSFhS3HWj3F9EaOfqxpZ6DDc6XaS1oFLCxsLTaKqYe1bcy0SZlYbMUyPIMCFha2LMtgMBgMBoNxGr8AnxQiwuz0x04AAAAASUVORK5CYII=" alt="QR code — scan to save Max Dee's contact card" width="684" height="684" />
             </div>
             <div class="qr-stack">
               <span class="qr-cap">Scan to save<br />this contact</span>
@@ -290,13 +329,13 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
                 Save contact
               </button>
-              <p class="save-note" id="saveNote" role="status"></p>
             </div>
+            <p class="save-note" id="saveNote" role="status"></p>
           </div>
         </div>
 
         <div class="card-foot">
-          <span class="svc">AI Office Course · MaxAI Portal · Imagine Studio · Games</span>
+          <span class="svc"><span class="svc-item">AI Office Course</span> · <span class="svc-item">MaxAI Portal</span> · <span class="svc-item">Imagine Studio</span> · <span class="svc-item">Games</span></span>
           <span class="base">maxaione.com</span>
         </div>
       </article>
@@ -363,7 +402,7 @@
       var vcard = [
         'BEGIN:VCARD',
         'VERSION:3.0',
-        'FN:MaxDee',
+        'FN:Max Dee',
         'ORG:MaxAI One',
         'TITLE:Founder',
         'TEL;TYPE=CELL:+6589786104',
@@ -376,12 +415,12 @@
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url;
-        a.download = 'MaxDee.vcf';
+        a.download = 'Max Dee.vcf';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-        document.getElementById('saveNote').textContent = 'Contact file downloaded — open MaxDee.vcf to add it to your contacts.';
+        document.getElementById('saveNote').textContent = 'Contact file downloaded — open Max Dee.vcf to add it to your contacts.';
       });
 
       /* ---------- Gentle parallax: backdrop drifts, the card tilts a touch ---------- */
