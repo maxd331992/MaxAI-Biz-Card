@@ -473,7 +473,7 @@
     })();
     </script>
 <script type="module">
-    /* Christmas tree QR (seasonal sample v7): ICQR-style VOXEL morph.
+    /* Christmas tree QR (seasonal sample v11): ICQR-style VOXEL morph.
        The QR code's own modules are 3D cubes (Three.js InstancedMesh,
        every cell of the 53x53 vCard QR + quiet zone + diamond border).
        Card opens on the isometric voxel Christmas tree — v7 MIDWAY:
@@ -510,6 +510,27 @@
       var raw = atob("/q6b6pFj/BBRKtgPkG6yRP5jtLt0wliWAFXboipf0q4uwXPnxkHxB/qqqqqqr+AFXhFC4ACjMH74I2krxLqwtsV/nLuTLo3+QeBv5oJkbLB+yLmperour8pwZYYOeu/27OsXuhPLIYzTChstHv3O/OZiC2lvDo0WgZRD+rtDWn52r5IDaX0QGk45m3w+TJLEgjhY6i4Rr74igDm9CK7Cr7lP+aXfkEZkDGh7RjK+SSqAmqrRRR8WBjHW/62/mEH/LJdOba7ti7oJlC7NhVOdKeXkERoyDokE6vVrLrdgcsZuY4RR88+cLXIepw4uGzDxA89K/vnkgT1cSxJaLqYfBt0twhL8lpjN74IfP670XLJE0eakdR23l1/3J4iCwrOcJGYtQSOiP/2b/IBpYsaqTGP6rear/OrwQlZRQIMSuiWp+nbP5dN9imZlhi6gRe2J32cEdmRizeYf7o2JvamhgA==");
       function dark(x,y){ var i=y*N+x; return (raw.charCodeAt(i>>3) >> (7-(i&7))) & 1; }
       var GREEN="#14532d", GIFTS=["#c81e1e","#1d4ed8","#6d28d9"];
+      /* v11: flat-QR colours CORRESPOND cube-by-cube to tree colours.
+         Canopy green tiers -> flat green tiers; bauble/light cubes keep
+         their colour (deepened a touch for decode); finder = gift. */
+      var FLAT_GREENS_CSS=["#0f5132","#166534","#1e7d46"];
+      var ORN_CSS=["#c81e1e","#2456d6","#7c3aed","#d97706","#db2777","#0f766e"];
+      var GIFT_RING_CSS=["#991b1b","#1e40af","#5b21b6"];
+      function flatGreenCss(x,y){ var r=Math.hypot(x-26,y-26);
+        var ty=Math.round((46-r*1.75)/4)*4;
+        return FLAT_GREENS_CSS[r>22?0:(ty>34?2:ty>20?1:0)]; }
+      function isLightCell(x,y){ var r=Math.hypot(x-26,y-26);
+        return r<=22 && r>2.2 && (x+y)%2===0 && hash(x+57,y+131)<0.26; }
+      /* v13: YELLOW cubes, substantially more (Max: yellow not
+         enough) — ~100 dark checkerboard modules, dense yellow patch in
+         the QR centre (r<=9, most dark modules) plus spread out,
+         yellow in BOTH states, cube-by-cube. Flat shade deep
+         golden yellow, still deep enough to decode (verified). */
+      var YELLOW_CSS="#8f6b00";
+      function isYellowCell(x,y){ var r=Math.hypot(x-26,y-26);
+        if(!dark(x,y) || (x+y)%2!==0 || r<=2.2 || r>22) return false;
+        var h=hash(x+31,y+47);
+        return r<=9 ? h<0.85 : r<=14 ? h<0.35 : h<0.08; }
       var LIGHTS=["#e11d48","#f59e0b","#2563eb","#9333ea","#16a34a"];
       function diamond(cx,cy,r,col){ ctx.fillStyle=col; ctx.beginPath();
         ctx.moveTo(cx,cy-r); ctx.lineTo(cx+r,cy); ctx.lineTo(cx,cy+r); ctx.lineTo(cx-r,cy);
@@ -531,9 +552,13 @@
           diamond(p,B/2,8,cols[i%3]); diamond(p,S-B/2,8,cols[(i+1)%3]);
           diamond(B/2,p,8,cols[(i+2)%3]); diamond(S-B/2,p,8,cols[i%3]); }
         ctx.globalAlpha=1;
-        ctx.fillStyle=GREEN;
-        for(var y=0;y<N;y++) for(var x=0;x<N;x++)
-          if(dark(x,y)) ctx.fillRect(O+x*M,O+y*M,M+.4,M+.4);
+        for(var y=0;y<N;y++) for(var x=0;x<N;x++) if(dark(x,y)){
+          var fi2=(x<7&&y<7)?0:(x>=46&&y<7)?1:(x<7&&y>=46)?2:-1;
+          ctx.fillStyle = fi2>=0 ? GIFT_RING_CSS[fi2]
+            : isYellowCell(x,y) ? YELLOW_CSS
+            : isLightCell(x,y) ? ORN_CSS[Math.floor(hash(x+9,y+77)*6)%6]
+            : flatGreenCss(x,y);
+          ctx.fillRect(O+x*M,O+y*M,M+.4,M+.4); }
         gift2d(O+M*3.5,O+M*3.5,GIFTS[0],"#7f1d1d");
         gift2d(O+M*(N-3.5),O+M*3.5,GIFTS[1],"#1e3a8a");
         gift2d(O+M*3.5,O+M*(N-3.5),GIFTS[2],"#4c1d95");
@@ -577,7 +602,7 @@
 
       var scene = new THREE.Scene();
       var camera = new THREE.OrthographicCamera(-41,41,41,-41,.1,400);
-      var CAM_TREE = new THREE.Vector3(60,54,60), LOOK_TREE = new THREE.Vector3(0,21,0);
+      var CAM_TREE = new THREE.Vector3(60,54,60), LOOK_TREE = new THREE.Vector3(0,21.5,0);
       var CAM_QR   = new THREE.Vector3(0,120,.01), LOOK_QR  = new THREE.Vector3(0,0,0);
       camera.position.copy(CAM_TREE); camera.lookAt(LOOK_TREE);
 
@@ -610,8 +635,10 @@
       var LO=-3, HI=55, W=HI-LO+1, R=22, CX=26, CY=26;
       var cells=[];
       var ORN=[0xdc2626,0x2563eb,0x9333ea,0xf59e0b,0xec4899,0x0d9488];
-      var ORN_FLAT=[0xb91c1c,0x1d4ed8,0x6d28d9,0xb45309,0xbe185d,0x0f766e];
+      var ORN_FLAT=[0xc81e1e,0x2456d6,0x7c3aed,0xd97706,0xdb2777,0x0f766e];
       var GIFT=[0xc81e1e,0x1d4ed8,0x6d28d9], GIFT_DEEP=[0x7f1d1d,0x1e3a8a,0x4c1d95];
+      var FLAT_GREENS=[0x0f5132,0x166534,0x1e7d46];
+      var GIFT_RING=[0x991b1b,0x1e40af,0x5b21b6];
       function finderIdx(gx,gy){
         if(gx>=0&&gx<7&&gy>=0&&gy<7) return 0;
         if(gx>=46&&gx<53&&gy>=0&&gy<7) return 1;
@@ -667,19 +694,31 @@
         /* everything else: ts=0 — invisible in tree state (transparent
            base, no platform slab; white quiet zone grows back only as
            cubes flatten into the QR, for scannability) */
-        cells.push({ x:gx-26, z:gy-26, tx:tx, tz:tz, ty:ty, tsy:tsy,
+        /* v11 colour correspondence: flat colour = this cube's tree
+           colour. Finder ring = deep gift colour (gift box in tree);
+           dark canopy/platform modules = flat shade of their green
+           tier; baubles/lights override fc below with their own hue. */
+        if(fi>=0 && isDark){
+          var cx2=gx-(fi===1?46:0), cy2=gy-(fi===2?46:0);
+          if(!(cx2>=2&&cx2<=4&&cy2>=2&&cy2<=4)) fc.set(GIFT_RING[fi]);
+        } else if(isDark && !border){
+          var tyA=Math.round((46-r*1.75)/4)*4;
+          fc.set(FLAT_GREENS[r>22?0:(tyA>34?2:tyA>20?1:0)]);
+        }
+        cells.push({ x:gx-26, z:gy-26, gx:gx, gy:gy, dark:isDark,
+          tx:tx, tz:tz, ty:ty, tsy:tsy,
           r:r, fh:fh, th:th, ts:ts,
           fc:fc, tc:tc, orn:ornament, phase:hsh*6.283,
           delay:Math.max(0,Math.min(.38,(1-r/40)*.38)) });
       }
 
-      /* ornaments: ~19 baubles, evenly placed on tier fronts.
+      /* ornaments: 24 baubles, evenly placed on tier fronts.
          Pick the kept canopy cube nearest each (angle, tier) target;
          bauble = one chunky cube (never a tall column/streak). */
       var ornTargets=[];
       [[0,20],[1,60],[2,140],[3,300],[0,150],[1,210],[2,330],
        [3,80],[0,265],[1,320],[2,20],[0,335],[1,130],[2,250],
-       [3,190],[0,85],[1,275],[2,95],[3,35]].forEach(function(at){
+       [3,190],[0,85],[1,275],[2,95],[3,35],[0,15],[1,180],[2,205],[3,150],[1,15]].forEach(function(at){
         var tier=at[0], ang=at[1]*Math.PI/180;
         var rr=[19.5,14.5,9.5,5.2][tier];
         ornTargets.push({ x:Math.cos(ang)*rr, z:Math.sin(ang)*rr,
@@ -694,14 +733,39 @@
         if(best){ best.orn=i%6; best.tc.set(ORN[i%6]);
           best.ts=1.7; best.tsy=1.7; best.ty+=.4;
           best.fc.set(ORN_FLAT[i%6]); } });
-      /* gold star: 5 cubes in a plus, floating above the top tier */
+      /* string lights: smaller coloured canopy cubes (~26% of the
+         remaining canopy cubes). In the tree they read as Christmas
+         lights; flattened, each keeps its own colour in the QR —
+         this is where the flat QR's festive speckles come from,
+         cube-by-cube correspondence, no random recolouring. */
+      var lightCount=0;
+      cells.forEach(function(c){
+        if(c.ts>0 && c.orn<0 && c.ty>=5 && isLightCell(c.gx,c.gy)){
+          var ci=Math.floor(hash(c.gx+9,c.gy+77)*6)%6;
+          c.orn=ci; c.tc.set(ORN[ci]); c.fc.set(ORN_FLAT[ci]);
+          c.ts=1.15; c.tsy=1.15; lightCount++; } });
+      /* v13 yellow cubes: same cells as isYellowCell — bright yellow
+         bauble/light in the tree, golden yellow module in the QR,
+         same cube both states (correspondence). Applied after
+         baubles/lights so yellow wins on those cells. */
+      var yellowCount=0;
+      cells.forEach(function(c){
+        if(c.ts>0 && isYellowCell(c.gx,c.gy)){
+          c.orn=7; c.tc.set(0xfacc15); c.fc.set(0x8f6b00);
+          if(c.ts<1.3){ c.ts=1.3; c.tsy=1.3; }
+          yellowCount++; } });
+      /* gold star: 5 cubes in a plus, sitting ON the top tier (v10: lowered, no gap) */
       var starCells=cells.filter(function(c){
         return c.r<=2.2 && c.ts===0; }).slice(0,5);
-      [[0,54,0],[-3.4,50.6,0],[3.4,50.6,0],[0,50.6,-3.4],[0,50.6,3.4]]
+      [[0,45.2,0],[-3.4,42.2,0],[3.4,42.2,0],[0,42.2,-3.4],[0,42.2,3.4]]
       .forEach(function(p,i){ var c=starCells[i]; if(!c) return;
         c.tx=p[0]; c.tz=p[2]; c.ty=p[1]; c.ts=i?2.3:3.2; c.tsy=c.ts;
-        c.tc.set(i?0xfbbf24:0xfcd34d); c.orn=6; });
+        c.tc.set(i?0xfbbf24:0xfcd34d); c.orn=6;
+        if(c.dark) c.fc.set(0xb45309); /* star cube keeps gold in QR */ });
       /* trunk: one simple brown block, shrinks away in the morph */
+      window.__qrStats={ dark:cells.filter(function(c){return c.dark;}).length,
+        coloured:cells.filter(function(c){return c.dark&&c.orn>=0&&c.orn<6;}).length,
+        lights:lightCount, yellow:yellowCount };
       var trunk=new THREE.Mesh(new THREE.BoxGeometry(2.6,6,2.6),
         new THREE.MeshStandardMaterial({ color:0x8a5a33, roughness:.9 }));
       trunk.position.y=3; trunk.castShadow=true; world.add(trunk);
@@ -788,7 +852,7 @@
         camUp.lerpVectors(UP_T,UP_Q,cf).normalize();
         camera.up.copy(camUp);
         camera.lookAt(camLook);
-        var half=24+(32.5-24)*cf;
+        var half=29+(32.5-29)*cf; /* v10: star lowered onto canopy; whole tree+base fit tile with margin */
         camera.left=-half; camera.right=half;
         camera.top=half; camera.bottom=-half;
         camera.updateProjectionMatrix();
