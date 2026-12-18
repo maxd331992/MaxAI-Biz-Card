@@ -6,19 +6,19 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="description" content="Max Dee, Founder of MaxAI One — AI training, business systems, AI design and AI content." />
+    <meta name="description" content="Max Dee, Founder of MaxAI One — Digital design & technology — design, build, create." />
     <link rel="canonical" href="https://card.maxaione.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MaxAI One" />
     <meta property="og:title" content="Max Dee · Founder, MaxAI One" />
-    <meta property="og:description" content="Max Dee, Founder of MaxAI One — AI training, business systems, AI design and AI content." />
+    <meta property="og:description" content="Max Dee, Founder of MaxAI One — Digital design & technology — design, build, create." />
     <meta property="og:url" content="https://card.maxaione.com/?v=2" />
     <meta property="og:image" content="https://card.maxaione.com/share-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Max Dee · Founder, MaxAI One" />
-    <meta name="twitter:description" content="Max Dee, Founder of MaxAI One — AI training, business systems, AI design and AI content." />
+    <meta name="twitter:description" content="Max Dee, Founder of MaxAI One — Digital design & technology — design, build, create." />
     <meta name="twitter:image" content="https://card.maxaione.com/share-card.png" />
 <meta name="color-scheme" content="light dark" />
     <title>Max Dee · Founder, MaxAI One</title>
@@ -32,9 +32,9 @@
     <style>
       :root{
         --glass-blur:3px;
-        --glass-alpha:.46;
+        --glass-alpha:.54;
         --bg-bright:1.1;
-        --ink:#03170b; --ink2:#17452a;
+        --ink:#03170b; --ink2:#0e3520;
         --accent:#2c7a00; --accent2:#1f5c00;
         --ink-night:#ffffff; --ink2-night:#d9e9f5;
         --accent-night:#c6f35c; --accent2-night:#a9dd3a;
@@ -140,7 +140,7 @@
         transition:background .6s, border-color .6s, box-shadow .6s; }
       body.night .bizcard{ text-shadow:0 1px 2px rgba(0,0,0,.45), 0 0 14px rgba(0,0,0,.3); }
       body.night .bizcard{
-        background:linear-gradient(155deg, rgba(20,36,56,var(--glass-alpha)), rgba(14,26,42,calc(var(--glass-alpha)*.78)) 55%, rgba(12,22,36,calc(var(--glass-alpha)*.96)));
+        background:linear-gradient(155deg, rgba(20,36,56,.46), rgba(14,26,42,.36) 55%, rgba(12,22,36,.44));
         border-color:rgba(255,255,255,.34); color:var(--ink-night);
         box-shadow:0 34px 70px -22px rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.3),
           inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.1); }
@@ -148,10 +148,10 @@
 
       .card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
       .wordmark{ font-weight:600; font-size:23px; letter-spacing:-.02em; line-height:1; white-space:nowrap; }
-      .wordmark .thin{ font-weight:400; color:#5c6f62; margin-left:.12em; }
+      .wordmark .thin{ font-weight:400; color:#4c5f52; margin-left:.12em; }
       body.night .wordmark .thin{ color:#9db4c8; }
       .card-loc{ font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.16em; text-transform:uppercase;
-        color:var(--ink2); text-align:right; line-height:1.7; padding-top:3px; white-space:nowrap; }
+        color:var(--ink2); text-align:right; line-height:1.2; padding-top:7px; white-space:nowrap; }
       body.night .card-loc{ color:var(--ink2-night); }
 
       .card-main{ flex:1; display:grid; grid-template-columns:1fr auto; gap:28px; align-items:end; margin-top:10px; }
@@ -165,7 +165,7 @@
       body.night .rows{ border-top-color:rgba(255,255,255,.16); }
       .row{ display:grid; grid-template-columns:26px 1fr 16px; gap:8px; align-items:center;
         padding:10px 2px; border-bottom:1px solid rgba(16,41,26,.14);
-        font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.1em; text-transform:uppercase;
+        font-family:var(--mono); font-size:13px; font-weight:500; letter-spacing:.09em; text-transform:uppercase;
         transition:color .25s, padding-left .25s; }
       body.night .row{ border-bottom-color:rgba(255,255,255,.16); color:var(--ink-night); }
       .row .idx{ color:var(--accent); font-weight:600; font-size:10.5px; }
@@ -177,9 +177,14 @@
       .row:hover .arr{ transform:translateX(4px); }
 
       .qr-side{ display:flex; flex-direction:column; align-items:center; gap:10px; }
-      .qr-tile{ background:#fff; border-radius:12px; padding:8px; line-height:0;
+      .qr-tile{ position:relative; background:transparent; border-radius:12px; padding:8px; line-height:0;
         box-shadow:0 12px 24px -10px rgba(15,35,25,.35); }
       .qr-tile img{ width:104px; height:104px; display:block; }
+      .qr-tile canvas{ position:absolute; inset:0; width:100%; height:100%; border-radius:inherit; }
+      .qr-tile{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
+      .qr-tile:focus-visible{ outline:2px solid var(--lime); outline-offset:3px; }
+      .qr-tile #glCanvas{ pointer-events:none; }
+      .qr-tile #qrCanvas{ pointer-events:none; }
       .qr-stack{ display:flex; flex-direction:column; align-items:center; gap:10px; }
       .qr-cap{ font-family:var(--mono); font-size:9px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
         line-height:1.6; text-align:center; color:var(--ink2); }
@@ -197,17 +202,19 @@
 
       .card-foot{ margin-top:20px; padding-top:13px; position:relative;
         display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; text-align:center;
-        font-family:var(--mono); font-size:10px; letter-spacing:.15em; text-transform:uppercase; }
+        font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase; }
       .card-foot::before{ content:""; position:absolute; top:0; left:0; right:0; height:1px;
         background:linear-gradient(90deg, transparent, rgba(120,140,128,.55) 18%, rgba(190,205,195,.9) 50%, rgba(120,140,128,.55) 82%, transparent); }
       body.night .card-foot::before{
         background:linear-gradient(90deg, transparent, rgba(169,221,58,.35) 18%, rgba(220,250,190,.85) 50%, rgba(169,221,58,.35) 82%, transparent);
         box-shadow:0 0 8px rgba(198,243,92,.45); }
-      .card-foot .svc{ color:var(--ink2); font-weight:500; }
+      .card-foot .svc{ color:var(--ink2); font-weight:600; }
+      .card-tag{ margin-top:7px; text-align:center; font-size:11.5px; letter-spacing:.05em; color:var(--ink2); opacity:.85; }
+      body.night .card-tag{ color:var(--ink2-night); }
       body.night .card-foot .svc{ color:var(--ink2-night); }
       .card-foot .base{ color:var(--accent); font-weight:600; white-space:nowrap; }
       body.night .card-foot .base{ color:var(--accent-night); }
-      .card-uen{ margin-top:18px; text-align:center; font-family:var(--mono); font-size:9px; letter-spacing:.12em; color:var(--ink2); }
+      .card-uen{ margin-top:16px; text-align:center; font-family:var(--mono); font-size:9px; letter-spacing:.12em; color:var(--ink2); }
       body.night .card-uen{ color:var(--ink2-night); }
 
       /* ---------- Phone: one tidy upright column ----------
@@ -223,7 +230,7 @@
           border-bottom:1px solid rgba(16,41,26,.14); }
         body.night .card-top{ border-bottom-color:rgba(255,255,255,.16); }
         .wordmark{ font-size:20px; padding-top:2px; }
-        .card-loc{ font-size:9px; line-height:1.6; padding-top:0; }
+        .card-loc{ font-size:9px; line-height:1.2; padding-top:6px; }
 
         .card-main{ grid-template-columns:minmax(0,1fr); gap:22px; align-items:start; margin-top:22px; }
         .biz-name{ font-size:42px; }
@@ -231,7 +238,7 @@
 
         .rows{ margin-top:18px; }
         .row{ grid-template-columns:28px 1fr 16px; gap:8px; min-height:46px;
-          padding:12px 0; font-size:11px; letter-spacing:.07em; }
+          padding:12px 0; font-size:12px; letter-spacing:.06em; }
         .row > span:nth-child(2){ min-width:0; white-space:nowrap; }
         .row:hover{ padding-left:0; }
         .row:hover .arr{ transform:none; }
@@ -256,7 +263,7 @@
         .save-note{ grid-area:note; text-align:center; max-width:none; margin-top:12px; }
 
         .card-foot{ margin-top:22px; padding-top:16px; flex-direction:column; flex-wrap:nowrap;
-          align-items:center; gap:6px; text-align:center; font-size:9.5px; letter-spacing:.12em; }
+          align-items:center; gap:6px; text-align:center; font-size:10.5px; letter-spacing:.14em; }
         .card-foot .svc{ line-height:1.7; text-wrap:balance; }
         .card-foot .svc-item{ white-space:nowrap; }
 
@@ -267,7 +274,7 @@
       @media (max-width:380px){
         .bizcard{ padding:24px 20px 20px; }
         .biz-name{ font-size:38px; }
-        .row{ font-size:10.5px; letter-spacing:.04em; }
+        .row{ font-size:11px; letter-spacing:.03em; }
         .qr-side{ column-gap:14px; }
         .qr-cap{ font-size:9.5px; }
         .save-btn{ font-size:9.5px; letter-spacing:.05em; }
@@ -323,7 +330,7 @@
       <article class="bizcard" id="bizcard" aria-label="Business card for Max Dee, Founder of MaxAI One">
         <div class="card-top">
           <p class="wordmark">MaxAI<span class="thin">One</span></p>
-          <p class="card-loc">Singapore<br />Kuala Lumpur</p>
+          <p class="card-loc">Singapore · Malaysia</p>
         </div>
 
         <div class="card-main">
@@ -338,11 +345,14 @@
           </div>
 
           <div class="qr-side">
-            <div class="qr-tile">
+            <div class="qr-tile" id="qrTile" role="button" tabindex="0"
+                 aria-label="Voxel Christmas tree made of the QR code — tap to reveal the QR code to save Max Dee's contact">
               <img src="assets/qr.png" alt="QR code — scan to save Max Dee's contact card" width="684" height="684" />
+              <canvas id="qrCanvas" width="684" height="684" aria-hidden="true"></canvas>
+              <canvas id="glCanvas" aria-hidden="true"></canvas>
             </div>
             <div class="qr-stack">
-              <span class="qr-cap">Scan to save<br />this contact</span>
+              <span class="qr-cap" id="qrCap">Tap the tree<br />to reveal QR</span>
               <button class="save-btn" id="saveBtn" type="button">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
                 Save contact
@@ -353,8 +363,9 @@
         </div>
 
         <div class="card-foot">
-          <span class="svc"><span class="svc-item">AI Training</span> · <span class="svc-item">Business Systems</span> · <span class="svc-item">AI Design</span> · <span class="svc-item">AI Content</span></span>
+          <span class="svc">Digital Design &amp; Technology</span>
         </div>
+        <div class="card-tag">Design. Build. Create.</div>
         <div class="card-uen">MaxAI One · UEN 53537291D</div>
       </article>
     </main>
@@ -459,6 +470,337 @@
           requestAnimationFrame(loop);
         })();
       }
+    })();
+    </script>
+<script type="module">
+    /* Christmas tree QR (seasonal sample v7): ICQR-style VOXEL morph.
+       The QR code's own modules are 3D cubes (Three.js InstancedMesh,
+       every cell of the 53x53 vCard QR + quiet zone + diamond border).
+       Card opens on the isometric voxel Christmas tree — v7 MIDWAY:
+       a checkerboard of dark modules (about double v6, still well
+       under v5) rises as small floating cubes
+       on a stepped cone shell (light modules vanish, big air gaps, no
+       solid cone/mountain), finder blocks = gift boxes, gold star top;
+       tap -> cubes flatten in a ripple + camera swings top-down into
+       the flat scannable QR, holds ~8s; tap again / timeout -> cubes
+       rise back into the tree. No tree image, no separate tree object:
+       the code itself IS the tree. Seasonal: tree through 25 Dec 2026
+       (visitor local); from 26 Dec the plain original QR shows.
+       Fallbacks (no WebGL / module fail / reduced motion): static
+       Christmas QR canvas; plain QR img underneath always. */
+    (async function(){
+      "use strict";
+      var cv = document.getElementById("qrCanvas");
+      var gl = document.getElementById("glCanvas");
+      var tile = document.getElementById("qrTile");
+      var cap = document.getElementById("qrCap");
+      if(!cv || !cv.getContext) return;
+      function plain(){
+        cv.remove(); if(gl) gl.remove();
+        if(tile){ tile.style.background="#fff"; }
+        if(cap) cap.innerHTML = "Scan to save<br />this contact";
+        if(tile){ tile.removeAttribute("role"); tile.removeAttribute("tabindex");
+          tile.style.cursor = "default"; tile.dataset.phase = "plain"; } }
+      if(new Date() >= new Date(2026, 11, 26)){ plain(); return; }
+
+      /* ---- 2D Christmas QR (crisp final state + QR-plane texture) ---- */
+      var ctx = cv.getContext("2d");
+      var S = 684, N = 53, B = 42;
+      var M = (S - B*2) / (N + 4), O = B + M*2;
+      var raw = atob("/q6b6pFj/BBRKtgPkG6yRP5jtLt0wliWAFXboipf0q4uwXPnxkHxB/qqqqqqr+AFXhFC4ACjMH74I2krxLqwtsV/nLuTLo3+QeBv5oJkbLB+yLmperour8pwZYYOeu/27OsXuhPLIYzTChstHv3O/OZiC2lvDo0WgZRD+rtDWn52r5IDaX0QGk45m3w+TJLEgjhY6i4Rr74igDm9CK7Cr7lP+aXfkEZkDGh7RjK+SSqAmqrRRR8WBjHW/62/mEH/LJdOba7ti7oJlC7NhVOdKeXkERoyDokE6vVrLrdgcsZuY4RR88+cLXIepw4uGzDxA89K/vnkgT1cSxJaLqYfBt0twhL8lpjN74IfP670XLJE0eakdR23l1/3J4iCwrOcJGYtQSOiP/2b/IBpYsaqTGP6rear/OrwQlZRQIMSuiWp+nbP5dN9imZlhi6gRe2J32cEdmRizeYf7o2JvamhgA==");
+      function dark(x,y){ var i=y*N+x; return (raw.charCodeAt(i>>3) >> (7-(i&7))) & 1; }
+      var GREEN="#14532d", GIFTS=["#c81e1e","#1d4ed8","#6d28d9"];
+      var LIGHTS=["#e11d48","#f59e0b","#2563eb","#9333ea","#16a34a"];
+      function diamond(cx,cy,r,col){ ctx.fillStyle=col; ctx.beginPath();
+        ctx.moveTo(cx,cy-r); ctx.lineTo(cx+r,cy); ctx.lineTo(cx,cy+r); ctx.lineTo(cx-r,cy);
+        ctx.closePath(); ctx.fill(); }
+      function star2d(cx,cy,r,rot){ ctx.beginPath();
+        for(var i=0;i<10;i++){ var a=rot+i*Math.PI/5-Math.PI/2, rr=i%2?r*.45:r;
+          var px=cx+Math.cos(a)*rr, py=cy+Math.sin(a)*rr;
+          i?ctx.lineTo(px,py):ctx.moveTo(px,py); }
+        ctx.closePath(); ctx.fill(); }
+      function gift2d(cx,cy,col,deep){
+        ctx.fillStyle=col; ctx.fillRect(cx-M*1.5,cy-M*1.5,M*3,M*3);
+        ctx.fillStyle=deep; ctx.fillRect(cx-M*.5,cy-M*.5,M,M); }
+      function drawQR(t){
+        ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,S,S);
+        var step=M*2, cols=[GREEN,"#b91c1c","#b45309"];
+        ctx.globalAlpha=.32;
+        for(var i=0;i<29;i++){ var p=B/2+i*step;
+          if(p>S-B/2) break;
+          diamond(p,B/2,8,cols[i%3]); diamond(p,S-B/2,8,cols[(i+1)%3]);
+          diamond(B/2,p,8,cols[(i+2)%3]); diamond(S-B/2,p,8,cols[i%3]); }
+        ctx.globalAlpha=1;
+        ctx.fillStyle=GREEN;
+        for(var y=0;y<N;y++) for(var x=0;x<N;x++)
+          if(dark(x,y)) ctx.fillRect(O+x*M,O+y*M,M+.4,M+.4);
+        gift2d(O+M*3.5,O+M*3.5,GIFTS[0],"#7f1d1d");
+        gift2d(O+M*(N-3.5),O+M*3.5,GIFTS[1],"#1e3a8a");
+        gift2d(O+M*3.5,O+M*(N-3.5),GIFTS[2],"#4c1d95");
+        for(var j=0;j<28;j++){ var q=B/2+M+j*step; if(q>S-B/2) break;
+          var ph=t*.004+j*1.7, a=.35+.65*Math.abs(Math.sin(ph)), r=3.4+1.8*Math.abs(Math.sin(ph));
+          ctx.globalAlpha=a;
+          [[q,B/2],[q,S-B/2],[B/2,q],[S-B/2,q]].forEach(function(pt,k){
+            ctx.fillStyle=LIGHTS[(j+k)%5];
+            ctx.beginPath(); ctx.arc(pt[0],pt[1],r,0,7); ctx.fill(); });
+          ctx.globalAlpha=1; }
+        var pulse=.85+.3*Math.sin(t*.003);
+        ctx.save(); ctx.shadowColor="rgba(245,158,11,.85)"; ctx.shadowBlur=16*pulse;
+        ctx.fillStyle="#f59e0b"; star2d(S/2,B/2,17*pulse,Math.sin(t*.001)*.18); ctx.restore();
+      }
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function staticQR(){ drawQR(600); if(gl) gl.remove();
+        if(tile){ tile.style.background="#fff"; }
+        if(cap) cap.innerHTML = "Scan to save<br />this contact";
+        if(tile) tile.dataset.phase = "qr"; }
+      if(reduced){ staticQR(); return; }
+
+      var THREE;
+      try{ THREE = await import("./assets/three.module.min.js"); }
+      catch(e){ staticQR(); return; }
+
+      /* ---- voxel scene: every QR cell is a cube ---- */
+      var renderer;
+      try{
+        renderer = new THREE.WebGLRenderer({ canvas:gl, antialias:true, alpha:true });
+      }catch(e){ staticQR(); return; }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      function sizeGL(){
+        var r = tile.getBoundingClientRect(), s = Math.max(80, Math.round(r.width));
+        renderer.setSize(s, s, false); }
+      sizeGL();
+
+      var scene = new THREE.Scene();
+      var camera = new THREE.OrthographicCamera(-41,41,41,-41,.1,400);
+      var CAM_TREE = new THREE.Vector3(60,54,60), LOOK_TREE = new THREE.Vector3(0,21,0);
+      var CAM_QR   = new THREE.Vector3(0,120,.01), LOOK_QR  = new THREE.Vector3(0,0,0);
+      camera.position.copy(CAM_TREE); camera.lookAt(LOOK_TREE);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xd8c9a8, 1.05));
+      var sun = new THREE.DirectionalLight(0xfff2dd, 1.7);
+      sun.position.set(38,72,26); sun.castShadow = true;
+      sun.shadow.mapSize.set(1024,1024);
+      sun.shadow.camera.left=-48; sun.shadow.camera.right=48;
+      sun.shadow.camera.top=48; sun.shadow.camera.bottom=-48;
+      sun.shadow.camera.near=10; sun.shadow.camera.far=220;
+      sun.shadow.bias=-0.0006; sun.shadow.normalBias=.6;
+      scene.add(sun);
+      var rim = new THREE.DirectionalLight(0xbfe0ff,.45);
+      rim.position.set(-50,30,-40); scene.add(rim);
+
+      var world = new THREE.Group(); scene.add(world);
+
+      /* ground / quiet-zone plane (cream in tree state, white flat) */
+      var groundMat = new THREE.ShadowMaterial({ opacity:.16 });
+      var ground = new THREE.Mesh(new THREE.PlaneGeometry(150,150), groundMat);
+      ground.rotation.x=-Math.PI/2; ground.position.y=-.02;
+      ground.receiveShadow=true; world.add(ground);
+
+      /* seeded rng + hash so the tree is identical every load */
+      var seed = 20261218;
+      function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }
+      function hash(x,y){ var h=Math.sin(x*127.1+y*311.7)*43758.5453; return h-Math.floor(h); }
+
+      /* cell field: gx,gy in [-3..55] (53 QR + 2 quiet + 1 border ring) */
+      var LO=-3, HI=55, W=HI-LO+1, R=22, CX=26, CY=26;
+      var cells=[];
+      var ORN=[0xdc2626,0x2563eb,0x9333ea,0xf59e0b,0xec4899,0x0d9488];
+      var ORN_FLAT=[0xb91c1c,0x1d4ed8,0x6d28d9,0xb45309,0xbe185d,0x0f766e];
+      var GIFT=[0xc81e1e,0x1d4ed8,0x6d28d9], GIFT_DEEP=[0x7f1d1d,0x1e3a8a,0x4c1d95];
+      function finderIdx(gx,gy){
+        if(gx>=0&&gx<7&&gy>=0&&gy<7) return 0;
+        if(gx>=46&&gx<53&&gy>=0&&gy<7) return 1;
+        if(gx>=0&&gx<7&&gy>=46&&gy<53) return 2;
+        return -1; }
+      var cTmp=new THREE.Color(), cA=new THREE.Color(), cB=new THREE.Color();
+      for(var gy=LO; gy<=HI; gy++) for(var gx=LO; gx<=HI; gx++){
+        var inQR = gx>=0&&gx<53&&gy>=0&&gy<53;
+        var isDark = inQR && !!dark(gx,gy);
+        var border = gx===LO||gx===HI||gy===LO||gy===HI;
+        var fi = finderIdx(gx,gy);
+        var dx=gx-CX, dy=gy-CY, r=Math.hypot(dx,dy);
+        var hsh=hash(gx,gy);
+        /* --- flat (QR) state --- */
+        var fh = isDark?1.7:1.0;
+        var fc = new THREE.Color(isDark?0x14532d:0xffffff);
+        if(border){ fh=1.0;
+          var bp=((gx+gy)%2===0);
+          fc.set(bp?[0x166534,0xb91c1c,0xb45309][Math.abs(gx+gy)%3]:0xffffff); }
+        if(fi>=0){ var lx=gx-(fi===1?46:0), ly=gy-(fi===2?46:0);
+          if(lx>=2&&lx<=4&&ly>=2&&ly<=4){ fh=1.7;
+            fc.set(lx===3&&ly===3?GIFT_DEEP[fi]:GIFT[fi]); } }
+        /* --- tree state (v7 MIDWAY density) ---
+           Cubes are small floating blocks, NOT columns to the ground.
+           Light modules vanish completely; dark modules on a
+           checkerboard (2x v6's 2x2 stride, still airy vs v5) rise as
+           floating cubes on a stepped cone shell — a simple icon tree,
+           no solid cone / mountain. ty = tree-state centre height,
+           tsy = tree-state cube height, tx/tz = tree-state position. */
+        var th=0, tc=new THREE.Color(0xffffff), ts=0, ty=0, tsy=0;
+        var tx=gx-26, tz=gy-26;
+        var ornament=-1;
+        var GREENS=[0x15803d,0x16a34a,0x22b45e]; /* 3 tones, by height */
+        if(fi>=0){
+          var fx=gx-(fi===1?46:0), fy=gy-(fi===2?46:0);
+          th=5; tc.set(GIFT[fi]); ts=.8;            /* readable gifts */
+          if(fx===3||fy===3) tc.set(0xfbbf24);      /* ribbon cross */
+          if(fx>=2&&fx<=4&&fy>=2&&fy<=4){ th=6.5;  /* lid */
+            if(fx!==3&&fy!==3) tc.set(GIFT[fi]).offsetHSL(0,0,.07); }
+          ty=th/2; tsy=th; tx*=.72; tz*=.72;   /* gifts hug the tree */
+        } else if(border){
+          if((gx+gy)%2===0){                        /* every other diamond */
+            ts=.5; tsy=.8; ty=.4;
+            tc.set([0x166534,0xb91c1c,0xb45309][Math.abs(gx+gy)%3]);
+            tx*=.75; tz*=.75; }
+        } else if(isDark && r<=22 && r>2.2 && (gx+gy)%2===0){
+          ts=1.5; tsy=1.5;                        /* fuller, still air gaps */
+          /* floating cubes on a STEPPED CONE SHELL: height from radius,
+             quantised into clean steps — tree volume, no solid fill */
+          ty=Math.round((46-r*1.75)/4)*4 + (hsh-.5)*.7;
+          tc.set(GREENS[ty>34?2:ty>20?1:0]);
+        }
+        /* everything else: ts=0 — invisible in tree state (transparent
+           base, no platform slab; white quiet zone grows back only as
+           cubes flatten into the QR, for scannability) */
+        cells.push({ x:gx-26, z:gy-26, tx:tx, tz:tz, ty:ty, tsy:tsy,
+          r:r, fh:fh, th:th, ts:ts,
+          fc:fc, tc:tc, orn:ornament, phase:hsh*6.283,
+          delay:Math.max(0,Math.min(.38,(1-r/40)*.38)) });
+      }
+
+      /* ornaments: ~19 baubles, evenly placed on tier fronts.
+         Pick the kept canopy cube nearest each (angle, tier) target;
+         bauble = one chunky cube (never a tall column/streak). */
+      var ornTargets=[];
+      [[0,20],[1,60],[2,140],[3,300],[0,150],[1,210],[2,330],
+       [3,80],[0,265],[1,320],[2,20],[0,335],[1,130],[2,250],
+       [3,190],[0,85],[1,275],[2,95],[3,35]].forEach(function(at){
+        var tier=at[0], ang=at[1]*Math.PI/180;
+        var rr=[19.5,14.5,9.5,5.2][tier];
+        ornTargets.push({ x:Math.cos(ang)*rr, z:Math.sin(ang)*rr,
+          y:46-[19.5,14.5,9.5,5.2][tier]*1.75 }); });
+      ornTargets.forEach(function(tg,i){
+        var best=null, bd=1e9;
+        cells.forEach(function(c){
+          if(c.ts<=0||c.orn>=0||c.ty<5) return;
+          var d=(c.tx-tg.x)*(c.tx-tg.x)+(c.tz-tg.z)*(c.tz-tg.z)
+               +(c.ty-tg.y)*(c.ty-tg.y)*4;
+          if(d<bd){ bd=d; best=c; } });
+        if(best){ best.orn=i%6; best.tc.set(ORN[i%6]);
+          best.ts=1.7; best.tsy=1.7; best.ty+=.4;
+          best.fc.set(ORN_FLAT[i%6]); } });
+      /* gold star: 5 cubes in a plus, floating above the top tier */
+      var starCells=cells.filter(function(c){
+        return c.r<=2.2 && c.ts===0; }).slice(0,5);
+      [[0,54,0],[-3.4,50.6,0],[3.4,50.6,0],[0,50.6,-3.4],[0,50.6,3.4]]
+      .forEach(function(p,i){ var c=starCells[i]; if(!c) return;
+        c.tx=p[0]; c.tz=p[2]; c.ty=p[1]; c.ts=i?2.3:3.2; c.tsy=c.ts;
+        c.tc.set(i?0xfbbf24:0xfcd34d); c.orn=6; });
+      /* trunk: one simple brown block, shrinks away in the morph */
+      var trunk=new THREE.Mesh(new THREE.BoxGeometry(2.6,6,2.6),
+        new THREE.MeshStandardMaterial({ color:0x8a5a33, roughness:.9 }));
+      trunk.position.y=3; trunk.castShadow=true; world.add(trunk);
+
+      var cubeGeo=new THREE.BoxGeometry(1,1,1);
+      var cubeMat=new THREE.MeshStandardMaterial({ roughness:.82, metalness:0 });
+      var cubes=new THREE.InstancedMesh(cubeGeo,cubeMat,cells.length);
+      cubes.castShadow=true; cubes.receiveShadow=true;
+      cubes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      world.add(cubes);
+
+      var m4=new THREE.Matrix4(), q0=new THREE.Quaternion(),
+          vPos=new THREE.Vector3(), vScl=new THREE.Vector3();
+      function clamp01(x){ return Math.max(0,Math.min(1,x)); }
+      function ease(x){ return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; }
+      /* mix: 0 = tree, 1 = flat QR. Per-cell ripple by distance. */
+      function layout(mix,t){
+        for(var i=0;i<cells.length;i++){ var c=cells[i];
+          var lm=ease(clamp01((mix-c.delay)/(1-.38)));
+          var sy=c.tsy+(c.fh-c.tsy)*lm;            /* cube height */
+          var s=c.ts+(1.02-c.ts)*lm;               /* airy gaps -> solid QR */
+          vPos.set(c.tx+(c.x-c.tx)*lm,
+                   c.ty+(c.fh/2-c.ty)*lm,
+                   c.tz+(c.z-c.tz)*lm);
+          vScl.set(s,sy,s);
+          m4.compose(vPos,q0,vScl); cubes.setMatrixAt(i,m4);
+          cTmp.copy(c.tc).lerp(c.fc,lm);
+          if(c.orn>=0 && lm<.5){                   /* twinkle in tree state */
+            var tw=.82+.38*Math.abs(Math.sin(t*.0032+c.phase));
+            cTmp.multiplyScalar(1+(tw-1)*(1-lm*2)); }
+          cubes.setColorAt(i,cTmp);
+        }
+        cubes.instanceMatrix.needsUpdate=true;
+        if(cubes.instanceColor) cubes.instanceColor.needsUpdate=true;
+      }
+
+      /* ---- state machine ---- */
+      var MORPH=1250, QR_HOLD=8000;
+      var phase="tree", mix=0, holdUntil=0, lastT=performance.now();
+      function setPhase(p,t){ phase=p;
+        if(tile) tile.dataset.phase=p;
+        if(cap) cap.innerHTML=(p==="qr"||p==="toQr")
+          ? "Scan to save<br />this contact" : "Tap the tree<br />to reveal QR";
+        if(tile) tile.setAttribute("aria-label",(p==="qr"||p==="toQr")
+          ? "QR code — scan to save Max Dee's contact; tap for the Christmas tree"
+          : "Voxel Christmas tree made of the QR code — tap to reveal the QR code to save Max Dee's contact");
+        if(p==="qr") holdUntil=t+QR_HOLD; }
+      function tap(){ var t=performance.now();
+        if(phase==="tree"||phase==="toTree") setPhase("toQr",t);
+        else setPhase("toTree",t); }
+      if(tile){ tile.dataset.phase="tree";
+        tile.addEventListener("click",tap);
+        tile.addEventListener("keydown",function(e){
+          if(e.key==="Enter"||e.key===" "){ e.preventDefault(); tap(); } }); }
+      window.addEventListener("resize",sizeGL);
+
+      var camPos=new THREE.Vector3(), camLook=new THREE.Vector3(),
+          camUp=new THREE.Vector3(), UP_T=new THREE.Vector3(0,1,0),
+          UP_Q=new THREE.Vector3(0,0,-1), G_T=new THREE.Color(0xf4efe4),
+          G_Q=new THREE.Color(0xffffff);
+      layout(0,0);
+      var qrImg=tile?tile.querySelector("img"):null;
+      if(qrImg) qrImg.style.visibility="hidden";
+      cv.style.visibility="hidden";   /* 2D canvas = fallback only now */
+
+      function frame(t){
+        requestAnimationFrame(frame);
+        var dt=Math.min(80,t-lastT); lastT=t;
+        if(document.hidden) return;
+        if(phase==="toQr"){ mix=Math.min(1,mix+dt/MORPH);
+          if(mix>=1) setPhase("qr",t); }
+        else if(phase==="toTree"){ mix=Math.max(0,mix-dt/MORPH);
+          if(mix<=0) setPhase("tree",t); }
+        else if(phase==="qr" && t>=holdUntil) setPhase("toTree",t);
+        if(phase==="qr" && mix>=1 && frame._held) return; /* pause in QR hold */
+        frame._held=(phase==="qr"&&mix>=1);
+
+        layout(mix,t);
+        var cf=ease(clamp01(mix*1.12));
+        camPos.lerpVectors(CAM_TREE,CAM_QR,cf).normalize()
+          .multiplyScalar(120);
+        camera.position.copy(camPos);
+        camLook.lerpVectors(LOOK_TREE,LOOK_QR,cf);
+        camUp.lerpVectors(UP_T,UP_Q,cf).normalize();
+        camera.up.copy(camUp);
+        camera.lookAt(camLook);
+        var half=24+(32.5-24)*cf;
+        camera.left=-half; camera.right=half;
+        camera.top=half; camera.bottom=-half;
+        camera.updateProjectionMatrix();
+        world.rotation.y=Math.sin(t*.00035)*.38*(1-cf);
+        trunk.scale.set(1-cf,1-cf,1-cf);
+        trunk.visible=cf<.98;
+        groundMat.opacity=.10*(1-cf);
+        if(tile){ tile.style.background="rgba(255,255,255,"+cf.toFixed(3)+")";
+          tile.style.boxShadow="0 12px 24px -10px rgba(15,35,25,"+(.35*cf).toFixed(3)+")"; }
+        renderer.render(scene,camera);
+      }
+      requestAnimationFrame(frame);
     })();
     </script>
   </body>
